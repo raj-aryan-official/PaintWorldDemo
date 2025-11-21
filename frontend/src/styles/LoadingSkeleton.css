@@ -1,0 +1,231 @@
+/* ============================================
+   LOADING SKELETON STYLES
+   Shimmer effect for loading states
+   ============================================ */
+
+.skeleton-container {
+  display: contents;
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: var(--radius-lg);
+  min-height: 120px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Skeleton variants */
+.skeleton-text {
+  height: 1rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.skeleton-text-sm {
+  height: 0.875rem;
+}
+
+.skeleton-text-lg {
+  height: 1.25rem;
+}
+
+.skeleton-circle {
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+
+.skeleton-line {
+  height: 4px;
+  width: 100%;
+}
+
+/* Skeleton combinations */
+.skeleton-card {
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  background-color: var(--white);
+  border: 1px solid var(--gray-200);
+}
+
+.skeleton-card-image {
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: var(--spacing-md);
+}
+
+.skeleton-card-title {
+  height: 1.5rem;
+  margin-bottom: var(--spacing-md);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.skeleton-card-description {
+  height: 1rem;
+  margin-bottom: var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.skeleton-card-description:last-of-type {
+  margin-bottom: var(--spacing-md);
+  width: 85%;
+}
+
+.skeleton-card-button {
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* List skeleton */
+.skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.skeleton-list-item {
+  display: flex;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gray-200);
+}
+
+.skeleton-list-item-avatar {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.skeleton-list-item-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.skeleton-list-item-title {
+  height: 1rem;
+  width: 60%;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.skeleton-list-item-text {
+  height: 0.875rem;
+  width: 80%;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Grid skeleton */
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--spacing-md);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+    background: linear-gradient(
+      90deg,
+      #f0f0f0 50%,
+      #e0e0e0 50%
+    );
+  }
+
+  .skeleton-card-image,
+  .skeleton-card-title,
+  .skeleton-card-description,
+  .skeleton-card-button,
+  .skeleton-list-item-avatar,
+  .skeleton-list-item-title,
+  .skeleton-list-item-text {
+    animation: none;
+    background: linear-gradient(
+      90deg,
+      #f0f0f0 50%,
+      #e0e0e0 50%
+    );
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .skeleton-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+
+  .skeleton-list-item {
+    flex-direction: column;
+  }
+
+  .skeleton-list-item-title,
+  .skeleton-list-item-text {
+    width: 100%;
+  }
+}

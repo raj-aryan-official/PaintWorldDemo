@@ -1,0 +1,199 @@
+/* ============================================
+   COLOR CARD COMPONENT STYLES
+   Individual color tile with hover effects
+   ============================================ */
+
+.color-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+  cursor: pointer;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: flex-end;
+  min-height: 120px;
+}
+
+.color-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.color-swatch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform var(--transition-base);
+}
+
+.color-card:hover .color-swatch {
+  transform: scale(1.05);
+}
+
+.color-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0);
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+  transition: all var(--transition-base);
+  backdrop-filter: blur(0px);
+}
+
+.color-card:hover .color-overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 1;
+  backdrop-filter: blur(4px);
+}
+
+.color-overlay-content {
+  text-align: center;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all var(--transition-base);
+}
+
+.color-card:hover .color-overlay-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.color-overlay-name {
+  color: white;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  margin-bottom: var(--spacing-xs);
+  word-break: break-word;
+  line-height: var(--line-height-tight);
+}
+
+.color-overlay-hex {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  margin-bottom: var(--spacing-sm);
+  letter-spacing: 0.5px;
+}
+
+.color-copy-button {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: white;
+  color: var(--primary);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.color-copy-button:hover {
+  background-color: var(--primary);
+  color: white;
+  transform: scale(1.05);
+}
+
+.color-copy-button:active {
+  transform: scale(0.95);
+}
+
+.color-info-bottom {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.95);
+  padding: var(--spacing-sm);
+  width: 100%;
+  transition: all var(--transition-base);
+  backdrop-filter: blur(10px);
+}
+
+.color-info-name {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--gray-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: var(--line-height-tight);
+}
+
+.color-info-hex {
+  font-size: var(--text-xs);
+  color: var(--gray-500);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Loading skeleton animation */
+.color-card.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .color-card {
+    min-height: 100px;
+  }
+
+  .color-overlay-name {
+    font-size: var(--text-xs);
+  }
+
+  .color-overlay-hex {
+    font-size: 0.65rem;
+  }
+
+  .color-copy-button {
+    padding: var(--spacing-xs) var(--spacing-xs);
+    font-size: 0.625rem;
+  }
+}
+
+/* Accessibility: Focus states */
+.color-card:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: more) {
+  .color-card {
+    border: 2px solid var(--gray-300);
+  }
+
+  .color-overlay {
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .color-card,
+  .color-swatch,
+  .color-overlay,
+  .color-overlay-content,
+  .color-copy-button {
+    transition: none;
+  }
+
+  .color-card:hover {
+    transform: none;
+  }
+}
